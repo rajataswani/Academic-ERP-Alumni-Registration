@@ -1,0 +1,39 @@
+erDiagram
+ STUDENTS ||--o| ALUMNI : registers
+ ALUMNI ||--o{ EDUCATION : has
+ ALUMNI ||--o{ EMPLOYMENT : has
+ ORGANISATIONS ||--o{ EMPLOYMENT : employs
+ STUDENTS {
+ bigint id PK
+ varchar roll_number UK
+ varchar name
+ int graduation_year
+ varchar degree
+ varchar verified_email UK
+ }
+ ALUMNI {
+ bigint id PK
+ bigint student_id FK,UK
+ varchar google_subject UK
+ varchar contact_email
+ varchar phone
+ }
+ EDUCATION {
+ bigint id PK
+ bigint alumni_id FK
+ varchar qualification
+ varchar institution
+ int completion_year
+ }
+ EMPLOYMENT {
+ bigint id PK
+ bigint alumni_id FK
+ bigint organisation_id FK
+ varchar position
+ int start_year
+ int end_year "nullable"
+ }
+ ORGANISATIONS {
+ bigint id PK
+ varchar name UK
+ }
