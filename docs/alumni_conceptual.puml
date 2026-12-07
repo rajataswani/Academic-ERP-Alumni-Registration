@@ -1,0 +1,37 @@
+@startuml
+skinparam classAttributeIconSize 0
+class Student {
+ id
+ rollNumber
+ name
+ graduationYear
+ degree
+ verifiedEmail
+}
+class Alumni {
+ id
+ googleSubject
+ contactEmail
+ phone
+}
+class Education {
+ id
+ qualification
+ institution
+ completionYear
+}
+class Employment {
+ id
+ position
+ startYear
+ endYear [0..1]
+}
+class Organisation {
+ id
+ name
+}
+Student "1" -- "0..1" Alumni
+Alumni "1" -- "0..*" Education
+Alumni "1" -- "0..*" Employment
+Organisation "1" -- "0..*" Employment
+@enduml
